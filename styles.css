@@ -41,6 +41,7 @@ h1, h2, h3 { letter-spacing: -0.03em; line-height: 1.05; margin: 0; }
 .brand-mark i:nth-child(2) { height: 18px; background: #7c5cff; }
 .brand-mark i:nth-child(3) { height: 13px; background: #0a84ff; }
 .brand-mark i:nth-child(4) { height: 15px; background: #ff7a45; }
+.brand-mark i:nth-child(5) { height: 11px; background: #8cc63f; }
 .nav-links { display: flex; gap: 22px; margin-left: auto; }
 .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; transition: color .2s; }
 .nav-links a:hover { color: var(--text); }
@@ -145,7 +146,10 @@ h1 { font-size: clamp(46px, 6.4vw, 84px); font-weight: 800; }
 
 /* ---------- downloads ---------- */
 .downloads .sub { color: var(--muted); margin: -32px 0 48px; }
-.dl-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.dl-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.dl-cards .dl-card { flex: 1 1 210px; max-width: 280px; }
+.card-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
+.card-note a { color: var(--text); }
 .dl-card { position: relative; padding: 36px 24px 28px; border-radius: 24px; border: 1px solid var(--line); background: var(--bg2); display: flex; flex-direction: column; align-items: center; gap: 6px; overflow: hidden; transition: transform .3s, border-color .3s; }
 .dl-card::before { content: ""; position: absolute; inset: -40% -20% auto; height: 70%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 35%, transparent), transparent); z-index: 0; }
 .dl-card > * { position: relative; }
@@ -175,6 +179,27 @@ h1 { font-size: clamp(46px, 6.4vw, 84px); font-weight: 800; }
 .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
 
+/* ---------- phone carousel (MinRemote) ---------- */
+.phones-stage { position: relative; height: 640px; perspective: 1800px; transform-style: preserve-3d; }
+.phone {
+  position: absolute; left: 50%; top: 10px; width: 280px; margin: 0 0 0 -140px; aspect-ratio: 780 / 1688;
+  border-radius: 44px; padding: 10px; background: linear-gradient(160deg, #2a2d36, #0d0e12);
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.12), 0 50px 90px -30px color-mix(in srgb, var(--accent) 45%, transparent), 0 30px 60px -30px #000;
+  transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .7s, filter .7s; cursor: pointer;
+  opacity: 0; pointer-events: none; transform: translateZ(-400px) scale(.7);
+}
+.phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 34px; display: block; }
+.phone.p0 { opacity: 1; pointer-events: auto; transform: translateZ(60px); z-index: 3; }
+.phone.p1 { opacity: .85; pointer-events: auto; transform: translateX(250px) translateZ(-120px) rotateY(-28deg); filter: brightness(.6); z-index: 2; }
+.phone.m1 { opacity: .85; pointer-events: auto; transform: translateX(-250px) translateZ(-120px) rotateY(28deg); filter: brightness(.6); z-index: 2; }
+.phone.p2 { opacity: .35; transform: translateX(440px) translateZ(-320px) rotateY(-40deg); filter: brightness(.4); z-index: 1; }
+.phone.m2 { opacity: .35; transform: translateX(-440px) translateZ(-320px) rotateY(40deg); filter: brightness(.4); z-index: 1; }
+@media (max-width: 640px) {
+  .phone.p1 { transform: translateX(150px) translateZ(-160px) rotateY(-30deg); }
+  .phone.m1 { transform: translateX(-150px) translateZ(-160px) rotateY(30deg); }
+  .phone.p2, .phone.m2 { opacity: 0; }
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {
   .hero { --stack: 1; align-items: end; padding-top: 50svh; padding-bottom: 150px; }
@@ -182,12 +207,14 @@ h1 { font-size: clamp(46px, 6.4vw, 84px); font-weight: 800; }
 }
 @media (max-width: 980px) {
   .features, .why-grid { grid-template-columns: repeat(2, 1fr); }
-  .dl-cards { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin: 0 auto; }
   .nav-links { display: none; }
   .nav .btn-small { margin-left: auto; }
 }
 @media (max-width: 640px) {
-  .features, .why-grid, .dl-cards { grid-template-columns: 1fr; }
+  .features, .why-grid { grid-template-columns: 1fr; }
+  .dl-cards .dl-card { max-width: 420px; flex-basis: 100%; }
+  .phones-stage { height: 470px; }
+  .phone { width: 200px; margin-left: -100px; }
   .product-head { flex-direction: column; align-items: flex-start; gap: 18px; }
   .hero { padding-top: 46svh; padding-bottom: 130px; }
   .hero-stats { left: 20px; bottom: 40px; gap: 24px; }

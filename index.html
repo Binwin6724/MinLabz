@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MinLabz — Small, honest apps for your Mac and PC</title>
-  <meta name="description" content="MinLabz makes free, open-source desktop apps: MinTransfer (phone backup & recovery), MinSoundFX (system-wide audio enhancer) and MinDesk (safe Mac storage cleaner) and MinPoint (Shift + Right Click toolkit). Local-only, no accounts." />
+  <meta name="description" content="MinLabz makes free, open-source desktop apps: MinTransfer (phone backup & recovery), MinSoundFX (system-wide audio enhancer) and MinDesk (safe Mac storage cleaner) MinPoint (Shift + Right Click toolkit) and MinRemote (phone remote for your PC). Local-only, no accounts." />
   <meta name="theme-color" content="#07080c" />
   <meta property="og:title" content="MinLabz — Small, honest apps" />
-  <meta property="og:description" content="MinTransfer, MinSoundFX, MinDesk and MinPoint. Free, open source, local-only." />
+  <meta property="og:description" content="MinTransfer, MinSoundFX, MinDesk, MinPoint and MinRemote. Free, open source, local-only." />
   <meta property="og:image" content="assets/shots/minsoundfx/dashboard.jpg" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://rsms.me" />
@@ -23,7 +23,7 @@
 <body>
   <header class="nav" id="nav">
     <a class="brand" href="#top" aria-label="MinLabz home">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       MinLabz
     </a>
     <nav class="nav-links" aria-label="Products">
@@ -31,6 +31,7 @@
       <a href="#minsoundfx">MinSoundFX</a>
       <a href="#mindesk">MinDesk</a>
       <a href="#minpoint">MinPoint</a>
+      <a href="#minremote">MinRemote</a>
       <a href="#why">Why MinLabz</a>
     </nav>
     <a class="btn btn-small" href="#downloads">Download</a>
@@ -43,7 +44,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="dot"></span> Free · Open source · Local-only</p>
         <h1>Small apps.<br /><span class="grad">Big difference.</span></h1>
-        <p class="lede">MinLabz builds focused desktop tools that do one job well and never phone home. Move your phone, tune your sound, clean your disk, command your desktop.</p>
+        <p class="lede">MinLabz builds focused desktop tools that do one job well and never phone home. Move your phone, tune your sound, clean your disk, command your desktop, and drive your PC from the couch.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#downloads">Get the apps</a>
           <a class="btn btn-ghost" href="#mintransfer">Take the tour ↓</a>
@@ -51,7 +52,7 @@
         <p class="hint">Drag to spin · click a tile to jump</p>
       </div>
       <div class="hero-stats" id="hero-stats">
-        <div><b>4</b><span>apps</span></div>
+        <div><b>5</b><span>apps</span></div>
         <div><b>0</b><span>accounts needed</span></div>
         <div><b data-total-downloads>—</b><span>downloads</span></div>
       </div>
@@ -220,6 +221,57 @@
       </div>
     </section>
 
+    <!-- PRODUCT: MinRemote -->
+    <section class="product" id="minremote" style="--accent:#8cc63f;--accent2:#14d3a0">
+      <div class="product-head reveal">
+        <img class="app-icon" src="assets/icons/minremote.png" alt="" width="96" height="96" />
+        <div>
+          <p class="eyebrow">Phone → PC remote</p>
+          <h2>MinRemote</h2>
+          <p class="tagline">Your phone is the remote for your computer. Trackpad, keyboard, media, apps, browser and power controls for your Windows PC, over your own Wi-Fi.</p>
+        </div>
+      </div>
+
+      <div class="phones-show reveal" data-phones>
+        <div class="phones-stage">
+          <figure class="phone" data-i="0"><img src="assets/shots/minremote/trackpad.jpg" alt="MinRemote Trackpad screen" loading="lazy" /></figure>
+          <figure class="phone" data-i="1"><img src="assets/shots/minremote/keyboard.jpg" alt="MinRemote Keyboard screen" loading="lazy" /></figure>
+          <figure class="phone" data-i="2"><img src="assets/shots/minremote/media.jpg" alt="MinRemote Media screen" loading="lazy" /></figure>
+          <figure class="phone" data-i="3"><img src="assets/shots/minremote/apps.jpg" alt="MinRemote Apps screen" loading="lazy" /></figure>
+          <figure class="phone" data-i="4"><img src="assets/shots/minremote/browser.jpg" alt="MinRemote Browser screen" loading="lazy" /></figure>
+          <figure class="phone" data-i="5"><img src="assets/shots/minremote/fn.jpg" alt="MinRemote Fn keys screen" loading="lazy" /></figure>
+          <figure class="phone" data-i="6"><img src="assets/shots/minremote/power.jpg" alt="MinRemote Power screen" loading="lazy" /></figure>
+          <figure class="phone" data-i="7"><img src="assets/shots/minremote/clipboard.jpg" alt="MinRemote Clipboard screen" loading="lazy" /></figure>
+          <figure class="phone" data-i="8"><img src="assets/shots/minremote/computers.jpg" alt="MinRemote Computers screen" loading="lazy" /></figure>
+          <figure class="phone" data-i="9"><img src="assets/shots/minremote/settings.jpg" alt="MinRemote Settings screen" loading="lazy" /></figure>
+        </div>
+        <div class="thumbs" role="tablist">
+          <button data-i="0" class="on">Trackpad</button>
+          <button data-i="1">Keyboard</button>
+          <button data-i="2">Media</button>
+          <button data-i="3">Apps</button>
+          <button data-i="4">Browser</button>
+          <button data-i="5">Fn keys</button>
+          <button data-i="6">Power</button>
+          <button data-i="7">Clipboard</button>
+          <button data-i="8">Computers</button>
+          <button data-i="9">Settings</button>
+        </div>
+      </div>
+
+      <div class="features reveal">
+        <article><h3>A real trackpad</h3><p>Move with acceleration, tap to click, two-finger tap to right-click, two-finger scroll, long-press to drag and drop.</p></article>
+        <article><h3>Type in any language</h3><p>Your phone's own keyboard types on the PC as Unicode, emoji included, with sticky Shift, Ctrl, Win and Alt for shortcuts.</p></article>
+        <article><h3>Media, apps & browser</h3><p>Volume and playback, a live list of open windows with their icons, browser controls and your own bookmarks.</p></article>
+        <article><h3>Private pairing</h3><p>Scan a QR code or enter a 6-digit PIN. Phone and PC talk directly over your Wi-Fi: no account, no cloud, no ads.</p></article>
+      </div>
+
+      <div class="dl-row reveal" data-repo="MinRemote">
+        <div class="dl-buttons"></div>
+        <p class="dl-meta">Windows 10/11 tray app · Phone app for iPhone & Android runs in Expo Go until it reaches the stores (<a href="https://github.com/Binwin6724/MinRemote#2-the-phone-app-iphone--android" target="_blank" rel="noopener">how to</a>) · <a href="https://github.com/Binwin6724/MinRemote" target="_blank" rel="noopener">Source on GitHub</a></p>
+      </div>
+    </section>
+
     <!-- WHY -->
     <section class="why" id="why">
       <h2 class="reveal">Why MinLabz</h2>
@@ -256,19 +308,25 @@
           <h3>MinPoint</h3><p class="ver">Loading…</p>
           <div class="dl-buttons"></div>
         </article>
+        <article class="dl-card reveal" data-repo="MinRemote" style="--accent:#8cc63f;--accent2:#14d3a0">
+          <img src="assets/icons/minremote.png" alt="" width="72" height="72" />
+          <h3>MinRemote</h3><p class="ver">Loading…</p>
+          <div class="dl-buttons"></div>
+          <p class="card-note">Windows app · phone app via <a href="https://github.com/Binwin6724/MinRemote#2-the-phone-app-iphone--android" target="_blank" rel="noopener">Expo Go</a></p>
+        </article>
       </div>
 
       <details class="install reveal">
         <summary>First launch on macOS or Windows shows a warning?</summary>
         <p>The builds are signed ad hoc but not yet notarized by Apple, so macOS warns the first time. Right-click the app in Applications, choose <b>Open</b>, then <b>Open</b> again. Or run:</p>
         <pre><code>xattr -dr com.apple.quarantine /Applications/MinTransfer.app</code></pre>
-        <p>(swap in MinSoundFX.app, MinDesk.app or MinPoint.app). On Windows, SmartScreen may warn because the installer isn't code-signed yet: choose <b>More info ▸ Run anyway</b>.</p>
+        <p>(swap in MinSoundFX.app, MinDesk.app or MinPoint.app). On Windows, SmartScreen may warn because the installers (MinRemote included) aren't code-signed yet: choose <b>More info ▸ Run anyway</b>.</p>
       </details>
     </section>
   </main>
 
   <footer class="foot">
-    <span class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> MinLabz</span>
+    <span class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> MinLabz</span>
     <span>Made with care · MIT licensed · <a href="https://github.com/Binwin6724" target="_blank" rel="noopener">GitHub</a></span>
   </footer>
 

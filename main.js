@@ -5,6 +5,7 @@ const APPS = {
   MinSoundFX: { id: "minsoundfx", color: 0x7c5cff, glow: 0x4fb3ff },
   MinDesk: { id: "mindesk", color: 0x0a84ff, glow: 0x9b7bff },
   MinPoint: { id: "minpoint", color: 0xff7a45, glow: 0xff5c8a },
+  MinRemote: { id: "minremote", color: 0x8cc63f, glow: 0x14d3a0 },
 };
 
 // Used only if the GitHub API can't be reached (offline / rate-limited).
@@ -12,6 +13,7 @@ const FALLBACK = {
   MinTransfer: { tag: "v1.0.3", assets: ["MinTransfer-1.0.3-mac-arm64.dmg", "MinTransfer-1.0.3-mac-x64.dmg", "MinTransfer-1.0.3-win-x64-setup.exe"] },
   MinSoundFX: { tag: "v1.0.0", assets: ["MinSoundFX-1.0.0-mac-arm64.dmg", "MinSoundFX-1.0.0-mac-x64.dmg", "MinSoundFX-1.0.0-win-x64-setup.exe"] },
   MinDesk: { tag: "v1.0.0", assets: ["MinDesk-1.0.0.dmg"] },
+  MinRemote: { tag: "v1.0.0", assets: ["MinRemote-Setup.exe", "MinRemote-portable.exe"] },
   MinPoint: { tag: "v0.1.0", assets: ["MinPoint-0.1.0-mac-arm64.dmg", "MinPoint-0.1.0-mac-x64.dmg", "MinPoint-0.1.0-win-x64-setup.exe"] },
 };
 
@@ -42,6 +44,7 @@ const PLATFORM = detectPlatform();
 /* Live downloads from GitHub Releases                                 */
 /* ------------------------------------------------------------------ */
 function classify(name) {
+  if (/portable.*\.exe$/i.test(name)) return { key: "win-portable", label: "Windows portable", sub: "Single file, no install" };
   if (/\.exe$/i.test(name)) return { key: "win", label: "Windows", sub: "10 / 11 · x64" };
   if (/arm64.*\.dmg$/i.test(name)) return { key: "mac-arm64", label: "macOS", sub: "Apple silicon" };
   if (/x64.*\.dmg$/i.test(name)) return { key: "mac-x64", label: "macOS", sub: "Intel" };
@@ -84,7 +87,8 @@ function isRecommended(key) {
 
 function renderButtons(container, rel) {
   const items = rel.assets.map((a) => ({ ...a, c: classify(a.name) })).filter((a) => a.c);
-  items.sort((a, b) => isRecommended(b.c.key) - isRecommended(a.c.key));
+  const rank = (a) => (isRecommended(a.c.key) ? 0 : a.c.key === "win-portable" ? 2 : 1);
+  items.sort((a, b) => rank(a) - rank(b));
   container.innerHTML = "";
   for (const a of items) {
     const el = document.createElement("a");
@@ -169,6 +173,35 @@ function initGalleries() {
   });
 }
 
+// Fanned 3D phone carousel: centre phone plus two on each side.
+function initPhones() {
+  document.querySelectorAll("[data-phones]").forEach((root) => {
+    const phones = [...root.querySelectorAll(".phone")];
+    const buttons = [...root.querySelectorAll(".thumbs button")];
+    const n = phones.length;
+    let cur = 0, timer;
+    const cls = { 0: "p0", 1: "p1", 2: "p2", [-1]: "m1", [-2]: "m2" };
+    const show = (i) => {
+      cur = (i + n) % n;
+      phones.forEach((p, j) => {
+        let d = j - cur;
+        if (d > n / 2) d -= n;
+        if (d < -n / 2) d += n;
+        p.className = "phone " + (cls[d] || "");
+      });
+      buttons.forEach((b, j) => b.classList.toggle("on", j === cur));
+    };
+    phones.forEach((p, j) => p.addEventListener("click", () => {
+      if (j === cur) openLightbox(p.querySelector("img").src, p.querySelector("img").alt);
+      else { show(j); restart(); }
+    }));
+    buttons.forEach((b, j) => b.addEventListener("click", () => { show(j); restart(); }));
+    const restart = () => { clearInterval(timer); if (!reduceMotion) timer = setInterval(() => root.matches(":hover") || !root.classList.contains("in") || show(cur + 1), 3800); };
+    show(0);
+    restart();
+  });
+}
+
 const lb = document.getElementById("lightbox");
 function openLightbox(src, alt) { lb.querySelector("img").src = src; lb.querySelector("img").alt = alt; lb.hidden = false; }
 lb.addEventListener("click", () => (lb.hidden = true));
@@ -181,6 +214,7 @@ const nav = document.getElementById("nav");
 addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 20), { passive: true });
 
 initGalleries();
+initPhones();
 initDownloads();
 
 /* ------------------------------------------------------------------ */
@@ -222,12 +256,12 @@ async function initHero() {
   // App tiles: ONE continuous solid per app. The icon is projected straight
   // through the slab, so it wraps seamlessly over the rounded rim; vertex
   // shading darkens the walls evenly so the thickness reads the same all round.
-  const SIZE = 2.3, DEPTH = 0.3, BEVEL = 0.11;
+  const SIZE = 2.05, DEPTH = 0.28, BEVEL = 0.1;
   const tileGeo = makeTileGeometry(THREE, mergeVertices, SIZE, DEPTH, BEVEL);
   const icons = await Promise.all(Object.values(APPS).map((a) => loadIcon(THREE, `assets/icons/${a.id}.png`)));
   const tiles = [];
   const names = Object.keys(APPS);
-  const R = 2.6;
+  const R = 2.85;
   names.forEach((name, i) => {
     const app = APPS[name];
     const { texture } = icons[i];
@@ -247,8 +281,8 @@ async function initHero() {
     const mesh = new THREE.Mesh(tileGeo, mat);
     const g = new THREE.Group();
     g.add(mesh);
-    const a = (i / names.length) * Math.PI * 2 + Math.PI / 4;
-    g.userData = { name, id: app.id, base: new THREE.Vector3(Math.cos(a) * R, Math.sin(a) * R * 0.72 + 0.35, Math.sin(a) * 0.6), phase: i * 2.1, scale: 1 };
+    const a = (i / names.length) * Math.PI * 2 + Math.PI / 2;
+    g.userData = { name, id: app.id, base: new THREE.Vector3(Math.cos(a) * R, Math.sin(a) * R * 0.78 + 0.3, Math.sin(a) * 0.6), phase: i * 2.1, scale: 1 };
     g.position.copy(g.userData.base);
     mesh.userData.tile = g;
     world.add(g);
@@ -298,7 +332,7 @@ async function initHero() {
     const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
     const halfW = halfH * camera.aspect;
     const px2w = (2 * halfW) / w;
-    const SCENE_W = 8.4, SCENE_H = 7; // tiles + ring footprint at scale 1
+    const SCENE_W = 9.4, SCENE_H = 7.8; // tiles + ring footprint at scale 1
     const copy = hero.querySelector(".hero-copy").getBoundingClientRect();
     const heroTop = hero.getBoundingClientRect().top;
     const sideBySide = getComputedStyle(hero).getPropertyValue("--stack").trim() !== "1";
