@@ -42,6 +42,7 @@ h1, h2, h3 { letter-spacing: -0.03em; line-height: 1.05; margin: 0; }
 .brand-mark i:nth-child(3) { height: 13px; background: #0a84ff; }
 .brand-mark i:nth-child(4) { height: 15px; background: #ff7a45; }
 .brand-mark i:nth-child(5) { height: 11px; background: #8cc63f; }
+.brand-mark i:nth-child(6) { height: 16px; background: #a855f7; }
 .nav-links { display: flex; gap: 22px; margin-left: auto; }
 .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; transition: color .2s; }
 .nav-links a:hover { color: var(--text); }
@@ -145,7 +146,7 @@ h1 { font-size: clamp(46px, 6.4vw, 84px); font-weight: 800; }
 .why-grid p { margin: 0; color: var(--muted); font-size: 14.5px; }
 
 /* ---------- downloads ---------- */
-.downloads .sub { color: var(--muted); margin: -32px 0 48px; }
+.downloads .sub, .why .sub { color: var(--muted); margin: -32px 0 48px; }
 .dl-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
 .dl-cards .dl-card { flex: 1 1 210px; max-width: 280px; }
 .card-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); text-align: center; }

@@ -6,6 +6,7 @@ const APPS = {
   MinDesk: { id: "mindesk", color: 0x0a84ff, glow: 0x9b7bff },
   MinPoint: { id: "minpoint", color: 0xff7a45, glow: 0xff5c8a },
   MinRemote: { id: "minremote", color: 0x8cc63f, glow: 0x14d3a0 },
+  MinCreator: { id: "mincreator", color: 0xa855f7, glow: 0xf97316, web: true },
 };
 
 // Used only if the GitHub API can't be reached (offline / rate-limited).
@@ -105,7 +106,7 @@ async function initDownloads() {
   if (note) note.textContent = PLATFORM.os === "win" ? "We picked Windows for you." : PLATFORM.os === "mac" ? `We picked macOS (${PLATFORM.arch === "x64" ? "Intel" : "Apple silicon"}) for you.` : "";
   let total = 0, anyLive = false;
   await Promise.all(
-    Object.keys(APPS).map(async (repo) => {
+    Object.keys(APPS).filter((k) => !APPS[k].web).map(async (repo) => {
       const rel = await fetchRelease(repo);
       anyLive ||= rel.live;
       total += rel.assets.reduce((s, a) => s + (a.count || 0), 0);

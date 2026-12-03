@@ -1,6 +1,6 @@
 # MinLabz
 
-The website for MinLabz apps: **MinTransfer**, **MinSoundFX**, **MinDesk**, **MinPoint** and **MinRemote**.
+The website for MinLabz apps: **MinTransfer**, **MinSoundFX**, **MinDesk**, **MinPoint**, **MinRemote** and the web app **MinCreator** (https://mincreator.app).
 
 **Live site:** https://binwin6724.github.io/MinLabz/
 

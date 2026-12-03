@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MinLabz — Small, honest apps for your Mac and PC</title>
-  <meta name="description" content="MinLabz makes free, open-source desktop apps: MinTransfer (phone backup & recovery), MinSoundFX (system-wide audio enhancer) and MinDesk (safe Mac storage cleaner) MinPoint (Shift + Right Click toolkit) and MinRemote (phone remote for your PC). Local-only, no accounts." />
+  <meta name="description" content="MinLabz makes free, open-source desktop apps: MinTransfer (phone backup & recovery), MinSoundFX (system-wide audio enhancer) and MinDesk (safe Mac storage cleaner) MinPoint (Shift + Right Click toolkit) MinRemote (phone remote for your PC), plus MinCreator, a web app to publish, analyse and run ads across your social accounts." />
   <meta name="theme-color" content="#07080c" />
   <meta property="og:title" content="MinLabz — Small, honest apps" />
-  <meta property="og:description" content="MinTransfer, MinSoundFX, MinDesk, MinPoint and MinRemote. Free, open source, local-only." />
+  <meta property="og:description" content="MinTransfer, MinSoundFX, MinDesk, MinPoint, MinRemote and MinCreator." />
   <meta property="og:image" content="assets/shots/minsoundfx/dashboard.jpg" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://rsms.me" />
@@ -23,7 +23,7 @@
 <body>
   <header class="nav" id="nav">
     <a class="brand" href="#top" aria-label="MinLabz home">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
       MinLabz
     </a>
     <nav class="nav-links" aria-label="Products">
@@ -32,6 +32,7 @@
       <a href="#mindesk">MinDesk</a>
       <a href="#minpoint">MinPoint</a>
       <a href="#minremote">MinRemote</a>
+      <a href="#mincreator">MinCreator</a>
       <a href="#why">Why MinLabz</a>
     </nav>
     <a class="btn btn-small" href="#downloads">Download</a>
@@ -42,9 +43,9 @@
     <section class="hero">
       <canvas id="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot"></span> Free · Open source · Local-only</p>
+        <p class="eyebrow"><span class="dot"></span> Free · Mac · Windows · Web</p>
         <h1>Small apps.<br /><span class="grad">Big difference.</span></h1>
-        <p class="lede">MinLabz builds focused desktop tools that do one job well and never phone home. Move your phone, tune your sound, clean your disk, command your desktop, and drive your PC from the couch.</p>
+        <p class="lede">MinLabz builds focused desktop tools that do one job well and never phone home. Move your phone, tune your sound, clean your disk, command your desktop, drive your PC from the couch, and run every social channel from one tab.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#downloads">Get the apps</a>
           <a class="btn btn-ghost" href="#mintransfer">Take the tour ↓</a>
@@ -52,8 +53,8 @@
         <p class="hint">Drag to spin · click a tile to jump</p>
       </div>
       <div class="hero-stats" id="hero-stats">
-        <div><b>5</b><span>apps</span></div>
-        <div><b>0</b><span>accounts needed</span></div>
+        <div><b>6</b><span>apps</span></div>
+        <div><b>3</b><span>Mac · PC · web</span></div>
         <div><b data-total-downloads>—</b><span>downloads</span></div>
       </div>
     </section>
@@ -272,9 +273,52 @@
       </div>
     </section>
 
+    <!-- PRODUCT: MinCreator -->
+    <section class="product flip" id="mincreator" style="--accent:#a855f7;--accent2:#f97316">
+      <div class="product-head reveal">
+        <img class="app-icon" src="assets/icons/mincreator.png" alt="" width="96" height="96" />
+        <div>
+          <p class="eyebrow">Web app for creators & marketers</p>
+          <h2>MinCreator</h2>
+          <p class="tagline">Create once, publish everywhere, grow anywhere. Connect your social accounts, post to all of them at once, see every number in one dashboard and run ads, with an AI co-pilot.</p>
+        </div>
+      </div>
+
+      <div class="showcase reveal" data-gallery="mincreator">
+        <div class="screen tilt">
+          <div class="screen-bar"><i></i><i></i><i></i><span>mincreator.app</span></div>
+          <img class="screen-img" src="assets/shots/mincreator/dashboard.jpg" alt="MinCreator dashboard" />
+          <div class="screen-glare"></div>
+        </div>
+        <div class="thumbs" role="tablist">
+          <button data-src="assets/shots/mincreator/dashboard.jpg" class="on">Dashboard</button>
+          <button data-src="assets/shots/mincreator/compose.jpg">Create post</button>
+          <button data-src="assets/shots/mincreator/analytics.jpg">Analytics</button>
+          <button data-src="assets/shots/mincreator/ads.jpg">Ads manager</button>
+          <button data-src="assets/shots/mincreator/connections.jpg">Connections</button>
+        </div>
+      </div>
+
+      <div class="features reveal">
+        <article><h3>Post once, everywhere</h3><p>Text, images, carousels, video, Reels, Shorts and Stories to Facebook, Instagram, YouTube, TikTok, LinkedIn, X and Pinterest, tailored per platform with live previews.</p></article>
+        <article><h3>Schedule & calendar</h3><p>Plan the month on a calendar. MinCreator publishes at the right time and lets you retry or reschedule anything that failed.</p></article>
+        <article><h3>All your numbers</h3><p>Followers, views, engagement, comments, shares and watch time across every channel, side by side, with CSV export.</p></article>
+        <article><h3>Ads & AI built in</h3><p>A step-by-step campaign builder for Meta, Google/YouTube, TikTok, Snapchat, LinkedIn and Pinterest, plus Claude-powered captions, ideas and video transcripts.</p></article>
+      </div>
+
+      <div class="dl-row reveal">
+        <div class="dl-buttons">
+          <a class="btn dl-btn rec" href="https://mincreator.app/signup" target="_blank" rel="noopener">Open MinCreator<small>Free account · runs in your browser</small></a>
+          <a class="btn dl-btn" href="https://mincreator.app/login" target="_blank" rel="noopener">Log in<small>mincreator.app</small></a>
+        </div>
+        <p class="dl-meta">Web app · nothing to install · needs an account, since it connects to your social networks</p>
+      </div>
+    </section>
+
     <!-- WHY -->
     <section class="why" id="why">
       <h2 class="reveal">Why MinLabz</h2>
+      <p class="sub reveal">Four rules every MinLabz desktop app is built on. MinCreator, our web app, signs you in so it can link your social accounts.</p>
       <div class="why-grid">
         <article class="reveal"><span class="why-ico">⌂</span><h3>Local-only</h3><p>Your files, audio and phone data stay on your machine. No telemetry.</p></article>
         <article class="reveal"><span class="why-ico">∅</span><h3>No accounts</h3><p>Download, open, use. No sign-up, no subscription, no upsell.</p></article>
@@ -314,6 +358,12 @@
           <div class="dl-buttons"></div>
           <p class="card-note">Windows app · phone app via <a href="https://github.com/Binwin6724/MinRemote#2-the-phone-app-iphone--android" target="_blank" rel="noopener">Expo Go</a></p>
         </article>
+        <article class="dl-card reveal" style="--accent:#a855f7;--accent2:#f97316">
+          <img src="assets/icons/mincreator.png" alt="" width="72" height="72" />
+          <h3>MinCreator</h3><p class="ver">Web app · <a href="https://mincreator.app" target="_blank" rel="noopener">mincreator.app</a></p>
+          <div class="dl-buttons"><a class="btn dl-btn rec" href="https://mincreator.app/signup" target="_blank" rel="noopener">Open in browser<small>Free account</small></a></div>
+          <p class="card-note">Nothing to download</p>
+        </article>
       </div>
 
       <details class="install reveal">
@@ -326,7 +376,7 @@
   </main>
 
   <footer class="foot">
-    <span class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> MinLabz</span>
+    <span class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span> MinLabz</span>
     <span>Made with care · MIT licensed · <a href="https://github.com/Binwin6724" target="_blank" rel="noopener">GitHub</a></span>
   </footer>
 
